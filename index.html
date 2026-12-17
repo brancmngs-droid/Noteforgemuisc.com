@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NoteForge — Your musical adventure</title>
+<style>
+:root{--bg:#090d19;--panel:#111a2c;--panel2:#16223a;--line:#263653;--text:#edf3ff;--muted:#93a4c2;--blue:#69a7ff;--cyan:#65e0e8;--purple:#a78bfa;--gold:#f6c86b;--green:#71ddb0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#1d2b51 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button{font:inherit;cursor:pointer}.app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}.sidebar{background:#0b1221;border-right:1px solid var(--line);padding:26px 17px;display:flex;flex-direction:column;gap:28px}.brand{display:flex;align-items:center;gap:12px;padding:0 9px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#6c9eff,#8c6df2);display:grid;place-items:center;color:#081020;font-size:22px;font-weight:900;box-shadow:0 8px 28px #658eff45}.brand strong{font-size:19px;letter-spacing:.2px}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:1.8px;text-transform:uppercase}.nav-label{color:#657796;font-size:10px;font-weight:800;letter-spacing:1.7px;padding:0 12px;margin-bottom:8px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#a9b8d2;text-align:left;padding:11px 13px;border-radius:11px;display:flex;gap:12px;align-items:center}.nav button:hover,.nav button.active{background:#1a2944;color:#fff}.nav button.active{box-shadow:inset 3px 0 var(--blue)}.nav .ico{width:21px;text-align:center;font-size:17px}.sidebar-bottom{margin-top:auto;background:linear-gradient(145deg,#182846,#121b30);border:1px solid var(--line);border-radius:16px;padding:15px}.sidebar-bottom b{display:block;margin-bottom:4px}.sidebar-bottom p{font-size:12px;color:var(--muted);margin:0 0 12px}.mini-bar,.xpbar{height:8px;border-radius:30px;background:#263653;overflow:hidden}.mini-bar span,.xpbar span{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--purple));border-radius:30px;transition:width .3s}.main{padding:30px clamp(18px,4vw,54px) 60px;max-width:1500px;width:100%;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:30px}.eyebrow{font-size:11px;color:var(--cyan);font-weight:800;letter-spacing:2px;text-transform:uppercase}.topbar h1{font-size:clamp(25px,3vw,34px);margin:3px 0 0;letter-spacing:-.8px}.profile{display:flex;align-items:center;gap:11px;background:#111b2e;border:1px solid var(--line);border-radius:14px;padding:8px 12px}.avatar{width:37px;height:37px;border-radius:12px;background:linear-gradient(135deg,#f3c66e,#e58b72);display:grid;place-items:center;color:#182033;font-weight:900}.profile small{display:block;color:var(--muted);font-size:11px}.hero{position:relative;overflow:hidden;border:1px solid #31466c;border-radius:22px;padding:26px;background:linear-gradient(110deg,#1a3155 0%,#222b50 48%,#3a2b60 100%);margin-bottom:20px;min-height:205px}.hero:after{content:"♫";position:absolute;right:7%;top:-60px;font-size:270px;color:#ffffff0b;transform:rotate(12deg);pointer-events:none}.hero-content{position:relative;z-index:1;max-width:590px}.hero h2{font-size:clamp(24px,3vw,34px);line-height:1.15;margin:8px 0}.hero p{color:#c3d0e8;max-width:510px;margin:0 0 18px}.button{border:0;border-radius:10px;padding:10px 15px;background:linear-gradient(100deg,#76b4ff,#9c83ff);color:#091326;font-weight:800;box-shadow:0 7px 20px #699cff30}.button:hover{filter:brightness(1.08);transform:translateY(-1px)}.button.secondary{background:#1c2b47;color:#dce8ff;border:1px solid #34496c;box-shadow:none}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:22px}.stat,.panel,.challenge{background:linear-gradient(145deg,#121d31,#101827);border:1px solid var(--line);border-radius:16px}.stat{padding:16px}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.stat-icon{font-size:18px}.stat strong{display:block;font-size:25px;margin:5px 0 0;letter-spacing:-.5px}.stat small{color:var(--muted);font-size:11px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:28px 0 13px}.section-head h2{margin:0;font-size:19px}.section-head p{margin:3px 0 0;color:var(--muted);font-size:12px}.link{border:0;background:none;color:var(--blue);font-weight:700}.grid2{display:grid;grid-template-columns:1.35fr .85fr;gap:16px}.panel{padding:19px}.level-row{display:flex;align-items:center;gap:14px}.level-badge{width:58px;height:58px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(145deg,#3c67a5,#7357b6);font-size:24px;font-weight:900;box-shadow:0 8px 22px #6d83ff30}.level-info{flex:1}.level-info strong{font-size:17px}.level-info small{display:block;color:var(--muted);font-size:12px}.xp-line{display:flex;justify-content:space-between;color:#a9b9d3;font-size:11px;margin:17px 0 7px}.quest-list{display:grid;gap:10px}.quest{display:flex;align-items:center;gap:12px;background:#111c30;border:1px solid #263956;border-radius:12px;padding:12px}.quest.done{opacity:.62}.quest-icon{width:39px;height:39px;border-radius:11px;background:#1e3150;display:grid;place-items:center;font-size:18px}.quest-info{flex:1;min-width:0}.quest-info b{display:block;font-size:13px}.quest-info small{color:var(--muted);font-size:11px}.reward{color:var(--gold);font-weight:800;font-size:12px;white-space:nowrap}.complete{border:1px solid #3d5d85;background:#1c2c48;color:#dceaff;border-radius:9px;padding:7px 10px;font-size:11px;font-weight:800}.complete:disabled{color:var(--green);border-color:#315e53;background:#172e2a;cursor:default}.regions{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.region{position:relative;overflow:hidden;min-height:145px;border-radius:15px;padding:16px;border:1px solid var(--line);background:linear-gradient(145deg,#1a3651,#15233b);display:flex;flex-direction:column;justify-content:space-between}.region:nth-child(2){background:linear-gradient(145deg,#34305e,#1b2442)}.region:nth-child(3){background:linear-gradient(145deg,#34405a,#1b293e)}.region:nth-child(4){background:linear-gradient(145deg,#4b3a53,#25233f)}.region .big{font-size:30px}.region b{font-size:14px}.region small{color:#bac9e1;font-size:11px}.region.locked{filter:saturate(.45)}.region.locked:after{content:"🔒";position:absolute;right:14px;top:14px;font-size:17px}.challenge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.challenge{padding:16px}.challenge .tag{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:var(--cyan);font-weight:800}.challenge h3{font-size:15px;margin:8px 0 4px}.challenge p{color:var(--muted);font-size:12px;min-height:37px;margin:0 0 13px}.challenge-foot{display:flex;align-items:center;justify-content:space-between}.empty{color:var(--muted);font-size:13px;padding:18px;text-align:center}.page{display:none}.page.active{display:block}.toast{position:fixed;bottom:22px;right:22px;background:#1d3150;border:1px solid #5274a8;color:#fff;padding:12px 17px;border-radius:12px;box-shadow:0 10px 30px #0008;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:5}.toast.show{opacity:1;transform:translateY(0)}.profile-form{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}.profile-form input{background:#0b1424;border:1px solid var(--line);border-radius:9px;padding:10px;color:white;min-width:190px}.achievement{display:flex;align-items:center;gap:12px;padding:13px;border-bottom:1px solid var(--line)}.achievement:last-child{border:0}.achievement span{font-size:24px}.achievement small{display:block;color:var(--muted)}footer{text-align:center;color:#667895;font-size:11px;margin-top:38px}
+
+.tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.tool-panel{background:linear-gradient(145deg,#121d31,#101827);border:1px solid var(--line);border-radius:16px;padding:19px}
+.tool-panel h3{margin:0 0 5px}.tool-panel p{color:var(--muted);font-size:12px}
+.control-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+.tool-panel input,.tool-panel select{background:#0b1424;border:1px solid var(--line);border-radius:9px;padding:9px;color:#fff}
+.tool-panel input[type=range]{padding:0;accent-color:#7daaff;flex:1;min-width:100px}
+.readout{font-size:38px;font-weight:850;color:#dce9ff}.muted{color:var(--muted);font-size:12px}
+.meter{height:9px;background:#263653;border-radius:20px;overflow:hidden;margin:10px 0}
+.meter span{display:block;height:100%;width:50%;background:linear-gradient(90deg,#6eaaff,#a78bfa)}
+.score-card{background:#10283a;border:1px solid #32647a;border-radius:12px;padding:14px;margin-top:12px}.score-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}.score-grid>div{background:#0b1728;border-radius:9px;padding:10px}.score-grid strong{display:block;font-size:22px;color:var(--cyan)}.admin-box{margin-top:18px;border:1px dashed #4b5d7c;border-radius:13px;padding:14px;background:#0c1525}.admin-box input{background:#0b1424;border:1px solid var(--line);border-radius:9px;padding:10px;color:white}.admin-tools{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}.evidence-note{background:#1a2944;border:1px solid #34496c;border-radius:11px;padding:12px;color:#c9d7ef;font-size:12px;margin-top:12px}
+audio{width:100%;margin-top:12px}.quest-sheet{background:linear-gradient(145deg,#192945,#121d31);border:1px solid #3b5278;border-radius:13px;padding:15px;margin:12px 0}.quest-sheet h4{margin:0 0 5px;font-size:15px}.quest-sheet p{margin:5px 0;color:#c4d2e9}.quest-sheet .notes{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#0b1424;border:1px solid #2b3d5c;padding:11px;border-radius:9px;color:#dce9ff;line-height:1.8;overflow-wrap:anywhere}.quest-sheet .meta{font-size:11px;color:var(--cyan);font-weight:800;letter-spacing:.5px}@media(max-width:700px){.tool-grid{grid-template-columns:1fr}}
+@media(max-width:950px){.app{grid-template-columns:1fr}.sidebar{padding:13px 16px;position:sticky;top:0;z-index:4;border-right:0;border-bottom:1px solid var(--line);flex-direction:row;align-items:center;gap:14px}.brand{padding:0}.brand small,.nav-label,.sidebar-bottom{display:none}.logo{width:36px;height:36px}.brand strong{font-size:16px}.nav{display:flex;overflow:auto;gap:3px}.nav button{white-space:nowrap;padding:9px}.nav button .ico{display:none}.main{padding-top:22px}.regions{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.topbar{align-items:flex-start}.profile{padding:6px}.profile>div:last-child{display:none}.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.challenge-grid{grid-template-columns:1fr}.hero{padding:21px}.hero:after{right:-25px}.main{padding-left:15px;padding-right:15px}.regions{gap:9px}.region{min-height:130px;padding:12px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">♫</div><div><strong>NoteForge</strong><small>Play · Progress · Master</small></div></div>
+  <div style="flex:1">
+    <div class="nav-label">YOUR ADVENTURE</div>
+    <nav class="nav">
+      <button class="active" data-page="dashboard"><span class="ico">⌂</span>Dashboard</button>
+      <button data-page="challenges"><span class="ico">⚔</span>Challenges</button>
+<button data-page="practice"><span class="ico">♫</span>Practice tools</button>
+      <button data-page="world"><span class="ico">✧</span>World map</button>
+      <button data-page="achievements"><span class="ico">🏅</span>Achievements</button>
+      <button data-page="profile"><span class="ico">◉</span>Player profile</button>
+    </nav>
+  </div>
+  <div class="sidebar-bottom"><b>✨ Keep your streak alive</b><p>Small quests add up to big progress.</p><div class="mini-bar"><span id="sideProgress" style="width:0%"></span></div></div>
+</aside>
+<main class="main">
+  <header class="topbar"><div><div class="eyebrow">YOUR MUSICAL ADVENTURE BEGINS</div><h1 id="greeting">Welcome, Adventurer.</h1></div><div class="profile"><div class="avatar" id="avatar">N</div><div><b id="profileName">New Player</b><small id="profileLevel">Level 1 · Novice Musician</small></div></div></header>
+
+  <section class="page active" id="dashboard">
+    <div class="hero"><div class="hero-content"><div class="eyebrow">✦ THE NEXT NOTE IS YOURS</div><h2>Every great musician<br>starts somewhere.</h2><p>Take on musical quests, earn experience, and forge your own path to mastery. Your next level is waiting.</p><button class="button" onclick="showPage('challenges')">Explore challenges&nbsp; →</button></div></div>
+    <div class="stats">
+      <div class="stat"><div class="stat-top"><span>TOTAL XP</span><span class="stat-icon">✦</span></div><strong id="totalXP">0</strong><small>Experience earned</small></div>
+      <div class="stat"><div class="stat-top"><span>PLAYER LEVEL</span><span class="stat-icon">⚔</span></div><strong id="levelStat">1</strong><small id="rankStat">Novice Musician</small></div>
+      <div class="stat"><div class="stat-top"><span>QUESTS DONE</span><span class="stat-icon">✓</span></div><strong id="questsDone">0</strong><small>Challenges completed</small></div>
+      <div class="stat"><div class="stat-top"><span>ACHIEVEMENTS</span><span class="stat-icon">🏅</span></div><strong id="achCount">0</strong><small>Milestones unlocked</small></div>
+    </div>
+    <div class="grid2">
+      <div class="panel"><div class="section-head" style="margin-top:0"><div><h2>Your progression</h2><p>Every challenge brings you closer to the next rank.</p></div></div><div class="level-row"><div class="level-badge" id="levelBadge">1</div><div class="level-info"><strong id="rankName">Novice Musician</strong><small id="xpCaption">0 / 250 XP to next level</small></div></div><div class="xp-line"><span>LEVEL PROGRESS</span><b id="xpPercent">0%</b></div><div class="xpbar"><span id="xpBar" style="width:0%"></span></div></div>
+      <div class="panel"><div class="section-head" style="margin-top:0"><div><h2>Daily quest bonus</h2><p>Finish three quests to claim your bonus.</p></div><span class="reward">+100 XP</span></div><div class="level-row"><div class="level-badge" style="background:linear-gradient(145deg,#987a43,#72532b)">✦</div><div class="level-info"><strong id="dailyCount">0 / 3 completed</strong><small>Any three challenges count.</small></div></div><div class="xpbar" style="margin-top:15px"><span id="dailyBar" style="width:0%;background:linear-gradient(90deg,#e7bd65,#f4e0a2)"></span></div><button class="button secondary" style="margin-top:13px" onclick="showPage('challenges')">View daily quests</button></div>
+    </div>
+    <div class="section-head"><div><h2>Featured quests</h2><p>Choose a challenge and earn your first XP.</p></div><button class="link" onclick="showPage('challenges')">View all →</button></div>
+    <div class="quest-list" id="featuredQuests"></div>
+    <div class="section-head"><div><h2>Explore the world</h2><p>Four regions. Four ways to grow as a musician.</p></div><button class="link" onclick="showPage('world')">Open map →</button></div>
+    <div class="regions">
+      <div class="region"><span class="big">🌲</span><div><b>Rhythm Forest</b><small>Timing & pulse</small></div></div>
+      <div class="region"><span class="big">🏔️</span><div><b>Pitch Peaks</b><small>Listening & pitch</small></div></div>
+      <div class="region"><span class="big">📚</span><div><b>Theory Tower</b><small>Music knowledge</small></div></div>
+      <div class="region"><span class="big">🏛️</span><div><b>Performance Palace</b><small>Performance quests</small></div></div>
+    </div>
+  </section>
+
+  <section class="page" id="challenges">
+    <div class="section-head" style="margin-top:0"><div><div class="eyebrow">CHOOSE YOUR NEXT QUEST</div><h2>Challenge board</h2><p>Complete activities to earn XP and build your musical skills.</p></div></div>
+    <div class="challenge-grid" id="challengeGrid"></div>
+    <div class="panel" style="margin-top:17px"><b>How XP works</b><p style="color:var(--muted);font-size:13px;margin-bottom:0">Complete a challenge once to claim its XP reward. Your progress is saved in this browser, so you can return to your adventure later.</p></div>
+  </section>
+
+
+<section class="page" id="practice">
+<div class="section-head" style="margin-top:0"><div><div class="eyebrow">YOUR PRACTICE STATION</div><h2>Practice tools</h2><p>Set up, tune your instrument, and record a practice attempt.</p></div></div>
+<div class="tool-grid">
+<div class="tool-panel"><div class="eyebrow">♩ KEEP THE PULSE</div><h3>Metronome</h3><p>Set your tempo and practice with a steady beat.</p>
+<div class="readout"><span id="bpmValue">100</span> <span style="font-size:14px;color:var(--muted)">BPM</span></div>
+<div class="control-row"><input id="bpmRange" type="range" min="40" max="220" value="100"><input id="bpmNumber" type="number" min="40" max="220" value="100" style="width:76px"></div>
+<div class="control-row"><label class="muted">Beats per bar</label><select id="beatsPerBar"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
+<div class="control-row"><button class="button" id="metroToggle" onclick="toggleMetronome()">▶ Start</button><span class="muted" id="beatCount">Ready</span></div></div>
+<div class="tool-panel"><div class="eyebrow">♬ FIND YOUR PITCH</div><h3>Instrument tuner</h3><p>Allow microphone access and play one steady note.</p>
+<div class="readout" id="tunerNote">—</div><div class="muted" id="tunerFrequency">Microphone not started</div><div class="meter"><span id="tunerMeter" style="width:50%"></span></div>
+<div class="control-row"><span class="muted" id="tunerStatus">Ready to listen</span></div><button class="button" id="tunerToggle" onclick="toggleTuner()">🎙 Start tuner</button></div>
+<div class="tool-panel" style="grid-column:1/-1"><div class="eyebrow">● PERFORMANCE EVIDENCE</div><h3>Record a challenge attempt</h3><p>Play the assigned excerpt on your instrument. NoteForge will estimate pitch matching and note timing from your recording before awarding XP.</p>
+<div class="control-row"><label class="muted" for="recordChallenge">Quest</label><select id="recordChallenge" onchange="renderQuestBrief()"></select></div>
+<div id="questBrief" class="quest-sheet"></div>
+<div class="control-row"><button class="button" id="recordStart" onclick="startRecording()">● Start recording</button><button class="button secondary" id="recordStop" onclick="stopRecording()" disabled>Stop</button><span class="muted" id="recordStatus">Not recording</span></div>
+<audio id="recordPlayback" controls hidden></audio>
+<div id="performanceScore" hidden></div>
+<div class="control-row"><button class="button" id="submitRecording" onclick="submitRecording()" disabled>Analyze performance & claim XP</button><span class="muted" id="recordHint">A recording is required before a challenge can be completed.</span></div>
+<div class="evidence-note">Audio is analyzed locally in your browser and is not uploaded. Automatic scoring is an estimate for a single clear melody; room noise, instrument timbre, chords, and transposing instruments can affect accuracy. Aim for 65% overall to earn the quest XP.</div></div>
+</div></section>
+  <section class="page" id="world">
+    <div class="section-head" style="margin-top:0"><div><div class="eyebrow">EXPLORE & DISCOVER</div><h2>The musical realms</h2><p>Each region focuses on a different part of musicianship.</p></div></div>
+    <div class="regions">
+      <div class="region"><span class="big">🌲</span><div><b>Rhythm Forest</b><small>Master steady pulse, patterns, and subdivisions.</small></div></div>
+      <div class="region"><span class="big">🏔️</span><div><b>Pitch Peaks</b><small>Train your ear and build confident intonation.</small></div></div>
+      <div class="region"><span class="big">📚</span><div><b>Theory Tower</b><small>Unlock note names, key signatures, and musical terms.</small></div></div>
+      <div class="region"><span class="big">🏛️</span><div><b>Performance Palace</b><small>Prepare, polish, and share complete performances.</small></div></div>
+    </div>
+    <div class="panel" style="margin-top:17px"><h3 style="margin:0 0 6px">Your map is just getting started.</h3><p style="color:var(--muted);font-size:13px;margin:0">Future updates can add region paths, boss quests, instrument-specific missions, and unlockable chapters.</p></div>
+  </section>
+
+  <section class="page" id="achievements">
+    <div class="section-head" style="margin-top:0"><div><div class="eyebrow">MILESTONES & MOMENTS</div><h2>Achievement collection</h2><p>Milestones unlock automatically as you play.</p></div></div>
+    <div class="panel" id="achievementList"></div>
+  </section>
+
+  <section class="page" id="profile">
+    <div class="section-head" style="margin-top:0"><div><div class="eyebrow">YOUR PLAYER CARD</div><h2>Player profile</h2><p>Make this adventure yours.</p></div></div>
+    <div class="panel"><div class="level-row"><div class="level-badge" id="profileBadge">1</div><div class="level-info"><strong id="bigProfileName">New Player</strong><small id="bigProfileRank">Novice Musician</small></div></div><div class="xp-line"><span>TOTAL EXPERIENCE</span><b id="profileXP">0 XP</b></div><div class="xpbar"><span id="profileBar" style="width:0%"></span></div><div class="profile-form"><input id="nameInput" maxlength="20" placeholder="Enter your player name"><button class="button" onclick="saveName()">Save player name</button><button class="button secondary" onclick="resetProgress()">Reset progress</button></div><p style="color:var(--muted);font-size:12px;margin-bottom:0">Your player name and game progress are stored locally in this browser.</p></div>
+    <div class="admin-box"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><div><b>⚙️ System access</b><div class="muted">Restricted controls</div></div><button class="button secondary" id="adminReveal" onclick="showAdminLogin()">Unlock</button></div><div id="adminLogin" hidden class="profile-form"><input id="adminPassword" type="password" placeholder="Access phrase" autocomplete="off"><button class="button" onclick="unlockAdmin()">Unlock panel</button><span class="muted" id="adminMessage"></span></div><div id="adminPanel" hidden><p class="muted">Admin controls · local browser only</p><div class="profile-form"><input id="adminXP" type="number" placeholder="XP adjustment (e.g. 100)"><button class="button" onclick="adminAdjustXP()">Apply XP</button><button class="button secondary" onclick="adminReset()">Reset player data</button><button class="button secondary" onclick="lockAdmin()">Lock panel</button></div><p class="muted">Changes affect this browser's local save.</p></div></div>
+  </section>
+  <footer>NOTEFORGE · PLAY WITH PURPOSE · PROGRESS ONE NOTE AT A TIME</footer>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const challenges=[
+{id:"anthem",icon:"🇺🇸",title:"Star-Spangled Banner: Opening Call",region:"Performance Palace",desc:"Play the opening phrase of the national anthem.",detail:"Concert-pitch excerpt: F4 D4 Bb3 D4 F4 Bb4 D5 F5. Use a clear, singing tone and connect the phrase smoothly.",piece:"The Star-Spangled Banner",tempo:"♩ = 72–88",level:"Beginner–Intermediate",notes:"F4 (quarter) · D4 (quarter) · Bb3 (half) | D4 (quarter) · F4 (quarter) · Bb4 (quarter) · D5 (quarter) · F5 (half)",goal:"Play the whole phrase steadily with accurate notes, supported tone, and a smooth musical shape.",xp:100,tag:"Melody"},
+{id:"ode",icon:"🎶",title:"Ode to Joy: Theme",region:"Rhythm Forest",desc:"Learn and perform the opening melody of Ode to Joy.",detail:"Concert-pitch notes: E4 E4 F4 G4 | G4 F4 E4 D4 | C4 C4 D4 E4 | E4 D4 D4.",piece:"Ode to Joy",tempo:"♩ = 88–104",level:"Beginner",notes:"E4 E4 F4 G4 | G4 F4 E4 D4 | C4 C4 D4 E4 | E4 D4 D4 (hold)",goal:"Keep the repeated-note rhythm even and make the four phrases sound connected.",xp:75,tag:"Melody"},
+{id:"hotcross",icon:"🥐",title:"Hot Cross Buns: Clean & Steady",region:"Rhythm Forest",desc:"Play the complete three-note beginner melody.",detail:"Concert-pitch notes: B4 A4 G4 | B4 A4 G4 | G4 G4 G4 G4 | G4 A4 A4 A4 | B4 A4 G4.",piece:"Hot Cross Buns",tempo:"♩ = 76–96",level:"Beginner",notes:"B4 A4 G4 (each half note) | B4 A4 G4 (each half note) | G4 G4 G4 G4 (quarter notes) | G4 A4 A4 A4 | B4 A4 G4 (half notes)",goal:"Play with consistent note lengths and a steady pulse; avoid gaps between notes that belong together.",xp:50,tag:"Accuracy"},
+{id:"scale",icon:"🎼",title:"Bb Major Scale Run",region:"Pitch Peaks",desc:"Play a full Bb major scale up and down.",detail:"Concert-pitch notes: Bb C D Eb F G A Bb, then descend. Use one octave or your instrument's comfortable range.",piece:"Bb Major Scale",tempo:"♩ = 60–80",level:"Beginner–Intermediate",notes:"Bb – C – D – Eb – F – G – A – Bb | Bb – A – G – F – Eb – D – C – Bb",goal:"Play legato first, then repeat with clear tonguing. Keep the tone and volume even.",xp:75,tag:"Technique"},
+{id:"anthem2",icon:"🏅",title:"Star-Spangled Banner: Full First Line",region:"Performance Palace",desc:"Extend the anthem excerpt and shape it like a performance.",detail:"Build on the opening-call quest. Repeat the first phrase, then continue by ear or from your own sheet music; use the assigned opening notes as your starting reference.",piece:"The Star-Spangled Banner",tempo:"♩ = 72–88",level:"Intermediate",notes:"Opening reference: F4 · D4 · Bb3 · D4 | F4 · Bb4 · D5 · F5. Continue with the next phrase from your own score.",goal:"Perform the first line without stopping. Focus on breath planning, confident entrances, and a clear ending.",xp:125,tag:"Performance"},
+{id:"sight",icon:"📖",title:"Sight-Reading Explorer",region:"Performance Palace",desc:"Play a short, unfamiliar line of music from your method book or band folder.",detail:"Choose 4–8 measures you have not practiced. Check the key signature and time signature, silently count the rhythm, then perform it once without stopping.",piece:"Your own unfamiliar 4–8 measure excerpt",tempo:"Choose a manageable tempo",level:"All levels",notes:"Use the printed notes and rhythms in your selected music. Do not stop to fix mistakes during the first read.",goal:"Keep the pulse moving and recover calmly if you miss a note.",xp:100,tag:"Reading"}
+];
+const ranks=["Novice Musician","Apprentice","Skilled Performer","Virtuoso","Legendary Musician"];
+const achievements=[
+{id:"first",icon:"🌟",name:"First Steps",desc:"Complete your first challenge.",test:s=>s.completed.length>=1},
+{id:"five",icon:"⚔️",name:"Quest Collector",desc:"Complete five challenges.",test:s=>s.completed.length>=5},
+{id:"xp250",icon:"💎",name:"Experience Seeker",desc:"Earn 250 total XP.",test:s=>s.xp>=250},
+{id:"level3",icon:"🏆",name:"Rising Musician",desc:"Reach level 3.",test:s=>levelFor(s.xp)>=3},
+{id:"all",icon:"🎖️",name:"Challenge Champion",desc:"Complete every available challenge.",test:s=>s.completed.length>=challenges.length}
+];
+let state=loadState();
+function loadState(){try{return Object.assign({xp:0,completed:[],name:"New Player"},JSON.parse(localStorage.getItem("noteforge-save")||"{}"))}catch(e){return {xp:0,completed:[],name:"New Player"}}}
+function save(){localStorage.setItem("noteforge-save",JSON.stringify(state));render()}
+function levelFor(xp){return Math.floor(xp/250)+1}
+function rankFor(level){return ranks[Math.min(Math.floor((level-1)/5),4)]}
+function xpInLevel(){return state.xp%250}
+function pct(){return xpInLevel()/250*100}
+function unlocked(){return achievements.filter(a=>a.test(state)).length}
+function render(){
+ const level=levelFor(state.xp),rank=rankFor(level),done=state.completed.length;
+ document.getElementById("totalXP").textContent=state.xp.toLocaleString();
+ document.getElementById("levelStat").textContent=level;document.getElementById("rankStat").textContent=rank;
+ document.getElementById("questsDone").textContent=done;document.getElementById("achCount").textContent=unlocked();
+ document.getElementById("levelBadge").textContent=level;document.getElementById("rankName").textContent=rank;
+ document.getElementById("xpCaption").textContent=xpInLevel()+" / 250 XP to next level";
+ document.getElementById("xpPercent").textContent=Math.round(pct())+"%";
+ document.getElementById("xpBar").style.width=pct()+"%";document.getElementById("sideProgress").style.width=pct()+"%";
+ document.getElementById("dailyCount").textContent=Math.min(done,3)+" / 3 completed";
+ document.getElementById("dailyBar").style.width=Math.min(done,3)/3*100+"%";
+ document.getElementById("greeting").textContent="Welcome, "+(state.name==="New Player"?"Adventurer":state.name)+".";document.getElementById("profileName").textContent=state.name;document.getElementById("bigProfileName").textContent=state.name;
+ document.getElementById("avatar").textContent=(state.name[0]||"N").toUpperCase();
+ document.getElementById("profileLevel").textContent="Level "+level+" · "+rank;
+ document.getElementById("bigProfileRank").textContent="Level "+level+" · "+rank;
+ document.getElementById("profileBadge").textContent=level;document.getElementById("profileXP").textContent=state.xp+" XP";
+ document.getElementById("profileBar").style.width=pct()+"%";
+ const list=challenges.filter(c=>!state.completed.includes(c.id));
+ document.getElementById("featuredQuests").innerHTML=list.slice(0,3).map(c=>questHTML(c)).join("")||'<div class="empty">All available quests completed. You are a legend!</div>';
+ document.getElementById("challengeGrid").innerHTML=challenges.map(c=>`<article class="challenge"><div class="tag">${c.tag} · ${c.region}</div><h3>${c.icon} ${c.title}</h3><p>${c.desc}</p><div class="challenge-foot"><span class="reward">✦ ${c.xp} XP</span><button class="complete" ${state.completed.includes(c.id)?"disabled":""} onclick="prepareQuest('${c.id}')">${state.completed.includes(c.id)?"✓ Completed":"Complete quest"}</button></div></article>`).join("");
+ document.getElementById("achievementList").innerHTML=achievements.map(a=>`<div class="achievement"><span>${a.test(state)?a.icon:"🔒"}</span><div><b>${a.name}</b><small>${a.desc}</small></div><div style="margin-left:auto;color:${a.test(state)?"var(--green)":"var(--muted)"};font-size:11px;font-weight:800">${a.test(state)?"UNLOCKED":"LOCKED"}</div></div>`).join("");
+}
+function questHTML(c){return `<div class="quest"><div class="quest-icon">${c.icon}</div><div class="quest-info"><b>${c.title}</b><small>${c.desc}</small></div><span class="reward">+${c.xp} XP</span><button class="complete" onclick="prepareQuest('${c.id}')">Record</button></div>`}
+function prepareQuest(id){showPage("practice");document.getElementById("recordChallenge").value=id;renderQuestBrief();document.getElementById("recordHint").textContent="Your assignment is shown above. Play it on your instrument, record it, then listen back."}
+function renderQuestBrief(){const c=challenges.find(x=>x.id===document.getElementById("recordChallenge").value);if(!c)return;document.getElementById("questBrief").innerHTML=`<div class="meta">${c.level} · ${c.tempo} · REWARD: ${c.xp} XP</div><h4>${c.icon} ${c.piece}</h4><p>${c.detail}</p><div class="notes">${c.notes}</div><p><b>Performance goal:</b> ${c.goal}</p><p class="muted">Notes are written in concert pitch. If your instrument transposes, use the equivalent notes for your instrument. Use a comfortable octave where needed.</p>`}
+function completeQuest(id){const c=challenges.find(x=>x.id===id);if(!c||state.completed.includes(id))return;state.completed.push(id);state.xp+=c.xp;save();toast("Quest complete! +"+c.xp+" XP earned ✦");}
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));window.scrollTo({top:0,behavior:"smooth"});}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function saveName(){const v=document.getElementById("nameInput").value.trim();if(!v){toast("Enter a player name first.");return}state.name=v;save();document.getElementById("nameInput").value="";toast("Player name updated!");}
+function resetProgress(){if(!confirm("Reset all NoteForge XP and completed quests? This cannot be undone."))return;state={xp:0,completed:[],name:state.name};save();toast("Your adventure has been reset.");}
+let toastTimer;function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2400)}
+document.getElementById("greeting").textContent="Welcome, "+(state.name==="New Player"?"Adventurer":state.name)+".";
+render();
+
+// Metronome uses the browser's Web Audio API.
+let audioCtx=null,metroTimer=null,metroBeat=0;
+function getAudio(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();return audioCtx}
+function tick(){const c=getAudio(),t=c.currentTime,accent=metroBeat===0,o=c.createOscillator(),g=c.createGain();o.frequency.value=accent?1300:900;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(accent?.2:.12,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+.065);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.07);let n=+document.getElementById("beatsPerBar").value;document.getElementById("beatCount").textContent=`Beat ${metroBeat+1} of ${n}`;metroBeat=(metroBeat+1)%n}
+function setTempo(v){v=Math.max(40,Math.min(220,+v||100));document.getElementById("bpmRange").value=v;document.getElementById("bpmNumber").value=v;document.getElementById("bpmValue").textContent=v;if(metroTimer){clearInterval(metroTimer);metroTimer=setInterval(tick,60000/v)}}
+document.getElementById("bpmRange").addEventListener("input",e=>setTempo(e.target.value));document.getElementById("bpmNumber").addEventListener("change",e=>setTempo(e.target.value));
+function toggleMetronome(){if(metroTimer){clearInterval(metroTimer);metroTimer=null;document.getElementById("metroToggle").textContent="▶ Start";document.getElementById("beatCount").textContent="Paused";return}getAudio();metroBeat=0;tick();metroTimer=setInterval(tick,60000/+document.getElementById("bpmNumber").value);document.getElementById("metroToggle").textContent="Ⅱ Stop"}
+
+// Microphone tuner uses autocorrelation for single sustained notes.
+let tunerStream=null,tunerFrame=null,tunerAnalyser=null,tunerData=null;
+const noteNames=["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"];
+function detectPitch(b,sr){let rms=0;for(let x of b)rms+=x*x;rms=Math.sqrt(rms/b.length);if(rms<.012)return -1;let best=-1,bestC=0,cs=[];for(let lag=30;lag<b.length/2;lag++){let c=0;for(let i=0;i<b.length-lag;i++)c+=b[i]*b[i+lag];c/=b.length-lag;cs[lag]=c;if(c>bestC){bestC=c;best=lag}}if(best<0)return -1;let shift=0;if(cs[best+1]!==undefined){let a=cs[best-1],v=cs[best],z=cs[best+1];shift=.5*(a-z)/(a-2*v+z)}return sr/(best+shift)}
+function tunerLoop(){if(!tunerAnalyser)return;tunerAnalyser.getFloatTimeDomainData(tunerData);let f=detectPitch(tunerData,audioCtx.sampleRate);if(f>30&&f<2000){let m=Math.round(69+12*Math.log2(f/440)),target=440*Math.pow(2,(m-69)/12),cents=Math.round(1200*Math.log2(f/target)),note=noteNames[(m%12+12)%12]+(Math.floor(m/12)-1);document.getElementById("tunerNote").textContent=note;document.getElementById("tunerFrequency").textContent=f.toFixed(1)+" Hz · "+(cents>0?"+":"")+cents+" cents";document.getElementById("tunerMeter").style.width=Math.max(2,Math.min(98,50+cents/2))+"%";document.getElementById("tunerStatus").textContent=Math.abs(cents)<=5?"In tune":cents<0?"Flat — raise pitch":"Sharp — lower pitch"}else{document.getElementById("tunerNote").textContent="—";document.getElementById("tunerFrequency").textContent="Listening for a clear note…";document.getElementById("tunerStatus").textContent="Play one sustained note"}tunerFrame=requestAnimationFrame(tunerLoop)}
+async function toggleTuner(){if(tunerStream){tunerStream.getTracks().forEach(t=>t.stop());tunerStream=null;cancelAnimationFrame(tunerFrame);tunerAnalyser=null;document.getElementById("tunerToggle").textContent="🎙 Start tuner";document.getElementById("tunerStatus").textContent="Microphone stopped";return}try{getAudio();tunerStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});let src=audioCtx.createMediaStreamSource(tunerStream);tunerAnalyser=audioCtx.createAnalyser();tunerAnalyser.fftSize=4096;src.connect(tunerAnalyser);tunerData=new Float32Array(tunerAnalyser.fftSize);document.getElementById("tunerToggle").textContent="■ Stop tuner";tunerLoop()}catch(e){document.getElementById("tunerStatus").textContent="Mic unavailable. Allow access and use HTTPS or localhost.";tunerStream=null}}
+
+// Recordings remain in memory for this page session; nothing is uploaded.
+let mediaRecorder=null,recordChunks=[],recordedBlob=null,recordedChallenge=null;
+async function startRecording(){try{let stream=await navigator.mediaDevices.getUserMedia({audio:true});recordChunks=[];recordedBlob=null;document.getElementById("performanceScore").hidden=true;document.getElementById("submitRecording").textContent="Analyze performance & claim XP";recordedChallenge=document.getElementById("recordChallenge").value;mediaRecorder=new MediaRecorder(stream);mediaRecorder.ondataavailable=e=>{if(e.data.size)recordChunks.push(e.data)};mediaRecorder.onstop=()=>{recordedBlob=new Blob(recordChunks,{type:mediaRecorder.mimeType||"audio/webm"});document.getElementById("recordPlayback").src=URL.createObjectURL(recordedBlob);document.getElementById("recordPlayback").hidden=false;document.getElementById("submitRecording").disabled=false;document.getElementById("recordHint").textContent="Listen to your attempt, then run the pitch and rhythm analysis.";stream.getTracks().forEach(t=>t.stop());document.getElementById("recordStatus").textContent="Recording ready"};mediaRecorder.start();document.getElementById("recordStart").disabled=true;document.getElementById("recordStop").disabled=false;document.getElementById("submitRecording").disabled=true;document.getElementById("recordStatus").textContent="Recording…"}catch(e){document.getElementById("recordHint").textContent="Microphone permission is needed. Allow access and try again."}}
+function stopRecording(){if(mediaRecorder&&mediaRecorder.state!=="inactive"){mediaRecorder.stop();document.getElementById("recordStart").disabled=false;document.getElementById("recordStop").disabled=true}}
+async function submitRecording(){
+ if(!recordedBlob||!recordedChallenge)return;
+ let c=challenges.find(x=>x.id===recordedChallenge);if(!c||state.completed.includes(c.id))return;
+ const btn=document.getElementById("submitRecording");btn.disabled=true;btn.textContent="Analyzing…";
+ try{
+   const result=await analyzePerformance(recordedBlob,c);
+   const box=document.getElementById("performanceScore");box.hidden=false;
+   box.innerHTML=`<div class="score-card"><b>Performance analysis</b><div class="score-grid"><div><strong>${result.overall}%</strong><small>Overall</small></div><div><strong>${result.pitch}%</strong><small>Pitch match</small></div><div><strong>${result.rhythm}%</strong><small>Timing consistency</small></div></div><p style="margin:5px 0 0;color:#c9d7ef;font-size:12px">${result.feedback}</p></div>`;
+   if(result.overall>=65){completeQuest(c.id);document.getElementById("recordHint").textContent="Quest passed! XP awarded for "+c.title+".";btn.textContent="Quest completed";}
+   else{document.getElementById("recordHint").textContent="Not quite there yet. Practice the highlighted notes and record another attempt. 65% is needed to earn XP.";btn.disabled=false;btn.textContent="Analyze again";}
+ }catch(e){document.getElementById("recordHint").textContent="Could not analyze this recording. Try a clearer, single-note melody recording.";btn.disabled=false;btn.textContent="Try analysis again";}
+}
+function midiFromNote(n){const m=n.match(/^([A-G])([#b]?)(-?\d+)$/);if(!m)return null;const sem={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]==="#"?1:m[2]==="b"?-1:0);return (Number(m[3])+1)*12+sem}
+function expectedNotes(c){const found=[...c.notes.matchAll(/\b([A-G])([#b]?)(\d)\b/g)].map(m=>midiFromNote(m[0]));return found.filter(x=>x!==null)}
+function detectMidiFrame(samples,sampleRate){
+ let mean=0;for(let i=0;i<samples.length;i++)mean+=samples[i];mean/=samples.length;
+ let rms=0;for(let i=0;i<samples.length;i++){const v=samples[i]-mean;rms+=v*v}rms=Math.sqrt(rms/samples.length);if(rms<.008)return null;
+ // Decimate to reduce work while retaining the fundamental-frequency range needed by common band instruments.
+ const step=2,n=Math.floor(samples.length/step),buf=new Float32Array(n);for(let i=0;i<n;i++)buf[i]=samples[i*step]-mean;
+ const sr=sampleRate/step,minLag=Math.max(2,Math.floor(sr/1100)),maxLag=Math.min(n-2,Math.floor(sr/65));let bestLag=-1,best=-1;
+ for(let lag=minLag;lag<=maxLag;lag++){let corr=0;for(let i=0;i<n-lag;i++)corr+=buf[i]*buf[i+lag];corr/=(n-lag);if(corr>best){best=corr;bestLag=lag}}
+ if(bestLag<0)return null;const hz=sr/bestLag;if(hz<60||hz>1100)return null;return Math.round(69+12*Math.log2(hz/440));
+}
+function lcsLength(a,b){const row=new Array(b.length+1).fill(0);for(let i=1;i<=a.length;i++){let prev=0;for(let j=1;j<=b.length;j++){const old=row[j];row[j]=a[i-1]===b[j-1]?prev+1:Math.max(row[j],row[j-1]);prev=old}}return row[b.length]}
+async function analyzePerformance(blob,c){
+ const ctx=getAudio();const bytes=await blob.arrayBuffer();const audio=await ctx.decodeAudioData(bytes.slice(0));const data=audio.getChannelData(0),sr=audio.sampleRate;
+ if(audio.duration<2)throw new Error("Recording too short");
+ const expected=expectedNotes(c);if(expected.length<3)throw new Error("No supported note sequence");
+ const frameSize=4096,hop=3072,detected=[];
+ for(let start=0;start+frameSize<data.length;start+=hop){const midi=detectMidiFrame(data.subarray(start,start+frameSize),sr);if(midi!==null){const t=(start+frameSize/2)/sr;const last=detected[detected.length-1];if(!last||last.midi!==midi)detected.push({midi,t});}}
+ if(detected.length<2)throw new Error("Not enough clear notes detected");
+ const actual=detected.map(x=>x.midi);
+ const matched=lcsLength(expected.map(n=>n%12),actual.map(n=>n%12));const pitch=Math.round(100*matched/expected.length);
+ // Rhythm estimate compares the performed note-change spacing with the expected average pulse spacing.
+ const intervals=detected.slice(1).map((x,i)=>x.t-detected[i].t).filter(x=>x>.08&&x<2.5);
+ let rhythm=0;
+ if(intervals.length){const median=[...intervals].sort((a,b)=>a-b)[Math.floor(intervals.length/2)];const regular=intervals.filter(x=>Math.abs(x-median)<=Math.max(.10,median*.45)).length;rhythm=Math.round(100*regular/intervals.length)}
+ else rhythm=35;
+ const coverage=Math.min(100,Math.round(100*actual.length/expected.length));
+ const overall=Math.round(pitch*.72+rhythm*.18+coverage*.10);
+ let feedback=overall>=85?"Great work — most of the written notes were recognized, with a steady sequence.":overall>=65?"Good progress. Check the note sequence and keep the pulse even.":"Keep practicing slowly. Play one note at a time, clearly, and try again.";
+ if(actual.length<expected.length*.55)feedback+=" The recording may be incomplete or some notes were too quiet for detection.";
+ return {overall,pitch,rhythm,feedback,expected:expected.length,detected:actual.length};
+}
+// Hidden local admin panel. This is a convenience lock, not real security: a standalone HTML file exposes its code.
+const ADMIN_PHRASE="play less to play more";
+function showAdminLogin(){document.getElementById("adminLogin").hidden=false;document.getElementById("adminPassword").focus()}
+function unlockAdmin(){const input=document.getElementById("adminPassword");if(input.value===ADMIN_PHRASE){document.getElementById("adminPanel").hidden=false;document.getElementById("adminLogin").hidden=true;document.getElementById("adminMessage").textContent="";input.value="";toast("Admin panel unlocked");}else{document.getElementById("adminMessage").textContent="Incorrect access phrase.";input.value=""}}
+function lockAdmin(){document.getElementById("adminPanel").hidden=true;document.getElementById("adminLogin").hidden=true;toast("Admin panel locked")}
+function adminAdjustXP(){const n=Number(document.getElementById("adminXP").value);if(!Number.isFinite(n)||!Number.isInteger(n)||n===0){toast("Enter a non-zero whole number of XP.");return}state.xp=Math.max(0,state.xp+n);save();document.getElementById("adminXP").value="";toast("XP adjusted.")}
+function adminReset(){if(!confirm("Admin reset: erase all local player progress?"))return;state={xp:0,completed:[],name:state.name};save();toast("Player progress reset.")}
+
+document.getElementById("recordChallenge").innerHTML=challenges.map(c=>`<option value="${c.id}">${c.title} (+${c.xp} XP)</option>`).join("");renderQuestBrief();
+window.addEventListener("beforeunload",()=>{if(tunerStream)tunerStream.getTracks().forEach(t=>t.stop());if(metroTimer)clearInterval(metroTimer)});
+
+</script>
+</body>
+</html>
